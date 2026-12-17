@@ -21,7 +21,7 @@ Falls Python 3 nicht installiert ist, kannst du alternativ die kostenlose VS-Cod
 ## 2. Kostenlos auf GitHub Pages veröffentlichen
 
 1. Bei https://github.com/ anmelden und ein neues **öffentliches** Repository erstellen, z. B. `level30-ar`.
-2. In das Repository den **Inhalt** des entpackten Projektordners hochladen (index.html, style.css, app.js, README.md, assets/). `index.html` muss direkt auf der obersten Repository-Ebene liegen. Alle drei GLB-Dateien liegen unter dem GitHub-Web-Upload-Limit von 25 MB pro Datei.
+2. In das Repository den **Inhalt** des entpackten Projektordners hochladen (index.html, style.css, app.js, README.md, assets/). `index.html` muss direkt auf der obersten Repository-Ebene liegen. Alle GLB- und USDZ-Dateien liegen unter dem GitHub-Web-Upload-Limit von 25 MiB pro Datei.
 3. Unter Settings → Pages → Build and deployment `Deploy from a branch` wählen. Branch `main`, Ordner `/ (root)`, Save.
 4. Sobald die Bereitstellung abgeschlossen ist, zeigt GitHub die HTTPS-Adresse an, etwa `https://DEIN-USERNAME.github.io/level30-ar/`.
 5. Diese Adresse in die digitale Einladung einfügen. Vor dem Verschicken auf echten Smartphones testen.
@@ -34,7 +34,7 @@ Falls Python 3 nicht installiert ist, kannst du alternativ die kostenlose VS-Cod
 - **Place in your room:** model-viewer startet auf kompatiblen Android-Geräten WebXR oder Scene Viewer und auf kompatiblen iPhones AR Quick Look. Die Kamera-Vorschau wird vorher beendet. Dort kannst du den ausgewählten Avatar auf dem Boden platzieren, bewegen und skalieren. Die eigenen Pfeile sind in diesem separaten AR-Modus nicht verfügbar; zum Wechseln zurück zur Website. Kamera bei Bedarf wieder einschalten.
 - **3D View:** Funktioniert auch ohne Kameraberechtigung oder AR-fähiges Gerät.
 
-Für iOS wird USDZ bei Bedarf von model-viewer aus GLB erzeugt. Die automatische USDZ-Konvertierung kann bei komplexen geriggten Modellen Einschränkungen haben, insbesondere bei Animationen und Materialien. Es ist möglich, dass der Avatar in Quick Look statisch erscheint. Wenn nötig, ein separat geprüftes USDZ je Figur erstellen und beim Charakterwechsel zusätzlich `ios-src` am model-viewer setzen. Die Website enthält derzeit keine vorab konvertierten USDZ-Dateien.
+Für iOS verwendet Version 3 die drei separat gelieferten USDZ-Dateien über `ios-src`. Damit wird die automatische GLB-zu-USDZ-Konvertierung umgangen. Apple Quick Look verwendet die im jeweiligen USDZ enthaltene Animation; der Animationsbutton der Website ändert nur die GLB-Animation, nicht die Animation im USDZ. Ob Quick Look die enthaltene Animation tatsächlich abspielt oder wiederholt, muss auf einem iPhone getestet werden.
 
 ## 4. Smartphone-Check vor dem Verschicken
 
@@ -55,6 +55,9 @@ level30-ar/
     mario.glb        Cheer_with_Both_Hands, Checkout_Gesture, Walking, Running
     doodle.glb       Big_Wave_Hello, Idle, Idle_10, Idle_12, Idle_4, Idle_5, Running, Walking
     uno.glb          Wave_One_Hand, Idle, Running, Walking
+    mario.usdz       iOS Quick Look
+    doodle.usdz      iOS Quick Look
+    uno.usdz         iOS Quick Look
   README.md          diese Anleitung
 ```
 
@@ -64,11 +67,17 @@ Texte und Titel stehen in `index.html`; Charakterdaten und Animationsnamen in `a
 
 Doodle Jump startet mit Big_Wave_Hello, UNO mit Wave_One_Hand. Alle enthaltenen Idle- und Laufanimationen sind weiterhin über den Animationsbutton erreichbar. Mario bleibt unverändert. Die neuen GLB-Dateien wurden anhand übereinstimmender Textur-Hashes und Geometrie den Originalen zugeordnet. Für ein bestehendes Deployment genügen der Austausch von `assets/doodle.glb`, `assets/uno.glb`, `app.js`, `index.html` und optional `README.md`. Die aktualisierten GLBs und die JavaScript-Datei verwenden Versionsparameter gegen alte Browser-Caches.
 
+## Update 3 – separate iOS-AR-Modelle
+
+Die USDZ-Dateien wurden anhand der exakt übereinstimmenden Basisfarbtexturen zugeordnet: Mario = animate-3.usdz, Doodle Jump = animate.usdz, UNO = animate-2.usdz. Die Dateien wurden unverändert übernommen. ZIP-Integrität, unkomprimierte Einträge und 64-Byte-Ausrichtung wurden geprüft. Die Animationstracks und ihre Wiedergabe in Quick Look konnten nicht vollständig validiert werden.
+
+Für das bestehende Repository nadxpix/level30-ar bleibt die bisherige verschachtelte Struktur erhalten: Im Repository den Unterordner `level30-ar` öffnen. Dort `index.html`, `app.js` und optional `README.md` durch die neuen Dateien ersetzen; die drei USDZ-Dateien in den vorhandenen Ordner `assets/` hochladen. Alternativ alle Inhalte des Update-Ordners (nicht den Ordner selbst) an dieser Stelle hochladen. Die vorhandenen GLBs und style.css bleiben unverändert. Nach dem erfolgreichen Pages-Deployment ist die Adresse weiterhin https://nadxpix.github.io/level30-ar/level30-ar/.
+
 ## 6. Prüfstatus
 
 - Alle drei GLB-Dateien wurden strukturell geprüft: glTF 2.0, jeweils ein Skin/Rig, eingebettete Texturen und die oben genannten Animationen.
 - In der ersten Version: JavaScript-Syntax geprüft. UI-Logik (Auswahl in beide Richtungen, Animationen, Kamera an/aus, Rückkehr zum Start und AR-Aufruf) und mobile Layouts in Chromium mit simulierter 3D-Komponente und simuliertem Kamerastream getestet.
 - Update 2: GLB-Animationsnamen gegen die Auswahlliste geprüft; die aktualisierten Animationen wurden nicht visuell im Browser getestet.
-- Die Testumgebung konnte das CDN nicht erreichen und keine echte Smartphone-AR-Sitzung ausführen. Echtes 3D-Rendering, Materialdarstellung, Quick Look und WebXR müssen deshalb auf deinem Gerät getestet werden. Die App ist vorbereitet, aber noch nicht live veröffentlicht.
+- Die Testumgebung konnte das CDN nicht erreichen und keine echte Smartphone-AR-Sitzung ausführen. Echtes 3D-Rendering, Materialdarstellung, Quick Look und WebXR müssen deshalb auf deinem Gerät getestet werden. Version 3 wurde hier vorbereitet, aber noch nicht im bestehenden Repository veröffentlicht.
 
 Dokumentation: https://modelviewer.dev/ und https://modelviewer.dev/examples/augmentedreality/

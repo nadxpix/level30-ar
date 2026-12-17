@@ -9,7 +9,7 @@
   <title>Level 30 Unlocked | Choose Your Player</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
-  <script type="module" src="./app.js?v=2"></script>
+  <script type="module" src="./app.js?v=3"></script>
 </head>
 <body data-mode="studio" data-player="mario">
   <video id="camera" muted autoplay playsinline aria-hidden="true"></video>
@@ -23,7 +23,7 @@
     <section class="stage" aria-label="3D-Charakter">
       <div class="stage-corner tl" aria-hidden="true"></div><div class="stage-corner tr" aria-hidden="true"></div>
       <div class="stage-corner bl" aria-hidden="true"></div><div class="stage-corner br" aria-hidden="true"></div>
-      <model-viewer id="avatar" src="./assets/mario.glb" alt="Mario-Kostüm als 3D-Avatar" loading="eager" reveal="auto" camera-controls disable-pan touch-action="pan-y" camera-orbit="0deg 82deg 110%" field-of-view="32deg" min-field-of-view="18deg" max-field-of-view="45deg" shadow-intensity="0.7" shadow-softness="0.9" exposure="1" interaction-prompt="none" autoplay animation-name="Cheer_with_Both_Hands" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto">
+      <model-viewer id="avatar" src="./assets/mario.glb" ios-src="./assets/mario.usdz" alt="Mario-Kostüm als 3D-Avatar" loading="eager" reveal="auto" camera-controls disable-pan touch-action="pan-y" camera-orbit="0deg 82deg 110%" field-of-view="32deg" min-field-of-view="18deg" max-field-of-view="45deg" shadow-intensity="0.7" shadow-softness="0.9" exposure="1" interaction-prompt="none" autoplay animation-name="Cheer_with_Both_Hands" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto">
         <div slot="progress-bar" class="native-progress" aria-hidden="true"></div>
         <button slot="ar-button" hidden aria-hidden="true" tabindex="-1"></button>
       </model-viewer>
@@ -43,7 +43,7 @@
         <button id="animationButton" class="secondary-button" type="button" aria-label="Animation wechseln" title="Animation wechseln" disabled><span aria-hidden="true">&#8635;</span> <span id="animationLabel">Jubeln</span></button>
         <button id="arButton" class="primary-button" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M12 7l5 3v5l-5 3-5-3v-5l5-3zm0 6 5-3m-5 3-5-3m5 3v5"/></svg> PLACE IN YOUR ROOM</button>
       </div>
-      <p class="notice" id="notice" role="status" aria-live="polite">Echte AR: Player im Raum platzieren. Zum Wechseln zur Auswahl zurückkehren.</p>
+      <p class="notice" id="notice" role="status" aria-live="polite">Echte AR: Player im Raum platzieren. Auf dem iPhone ist die AR-Animation im Modell hinterlegt.</p>
       <div class="bottomline"><span>30 YEARS. NEW LEVEL.</span><button id="home" class="text-button" type="button">STARTMENÜ</button></div>
     </section>
   </main>

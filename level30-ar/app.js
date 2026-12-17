@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
 const players = [
-  { key: 'mario', name: 'MARIO', type: 'CONSOLE CLASSIC', file: './assets/mario.glb', clips: [['Cheer_with_Both_Hands','Jubeln'],['Checkout_Gesture','Geste'],['Walking','Gehen'],['Running','Laufen']] },
-  { key: 'doodle', name: 'DOODLE JUMP', type: 'MOBILE GAME', file: './assets/doodle.glb?v=2', clips: [['Big_Wave_Hello','Winken'],['Idle','Idle'],['Idle_10','Idle 10'],['Idle_12','Idle 12'],['Idle_4','Idle 4'],['Idle_5','Idle 5'],['Running','Laufen'],['Walking','Gehen']] },
-  { key: 'uno', name: 'UNO', type: 'CARD GAME', file: './assets/uno.glb?v=2', clips: [['Wave_One_Hand','Winken'],['Idle','Idle'],['Running','Laufen'],['Walking','Gehen']] }
+  { key: 'mario', name: 'MARIO', type: 'CONSOLE CLASSIC', file: './assets/mario.glb', iosFile: './assets/mario.usdz', clips: [['Cheer_with_Both_Hands','Jubeln'],['Checkout_Gesture','Geste'],['Walking','Gehen'],['Running','Laufen']] },
+  { key: 'doodle', name: 'DOODLE JUMP', type: 'MOBILE GAME', file: './assets/doodle.glb?v=2', iosFile: './assets/doodle.usdz', clips: [['Big_Wave_Hello','Winken'],['Idle','Idle'],['Idle_10','Idle 10'],['Idle_12','Idle 12'],['Idle_4','Idle 4'],['Idle_5','Idle 5'],['Running','Laufen'],['Walking','Gehen']] },
+  { key: 'uno', name: 'UNO', type: 'CARD GAME', file: './assets/uno.glb?v=2', iosFile: './assets/uno.usdz', clips: [['Wave_One_Hand','Winken'],['Idle','Idle'],['Running','Laufen'],['Walking','Gehen']] }
 ];
 const viewer = $('avatar');
 let index = 0, clipIndex = 0, stream = null, cameraRequest = 0;
@@ -95,6 +95,7 @@ function selectPlayer(next, force = false) {
   renderLabels();
   beginLoad();
   const p = players[index];
+  viewer.setAttribute('ios-src', p.iosFile);
   viewer.setAttribute('animation-name', p.clips[0][0]);
   if (force && viewer.getAttribute('src') === p.file) {
     viewer.setAttribute('src', p.file + (p.file.includes('?') ? '&' : '?') + 'retry=' + Date.now());
