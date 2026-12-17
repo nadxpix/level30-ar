@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#142535">
+  <meta name="description" content="Level 30 unlocked. Choose your player!">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Level 30 Unlocked | Choose Your Player</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
+</head>
+<body data-mode="studio" data-player="mario">
+  <video id="camera" muted autoplay playsinline aria-hidden="true"></video>
+  <div class="studio-bg" aria-hidden="true"><div class="grid-floor"></div><div class="halo"></div></div>
+  <main id="game" class="game" hidden>
+    <header class="game-header">
+      <div class="topline"><span class="brand"><i></i> LEVEL 30 UNLOCKED</span><button class="small-button" id="cameraToggle" type="button" aria-pressed="false">Kamera an</button></div>
+      <h1>CHOOSE YOUR<br><span>PLAYER</span></h1>
+      <div class="mode-tag" id="modeTag">3D VIEW</div>
+    </header>
+    <section class="stage" aria-label="3D-Charakter">
+      <div class="stage-corner tl" aria-hidden="true"></div><div class="stage-corner tr" aria-hidden="true"></div>
+      <div class="stage-corner bl" aria-hidden="true"></div><div class="stage-corner br" aria-hidden="true"></div>
+      <model-viewer id="avatar" src="./assets/mario.glb" alt="Mario-Kostüm als 3D-Avatar" loading="eager" reveal="auto" camera-controls disable-pan touch-action="pan-y" camera-orbit="0deg 82deg 110%" field-of-view="32deg" min-field-of-view="18deg" max-field-of-view="45deg" shadow-intensity="0.7" shadow-softness="0.9" exposure="1" interaction-prompt="none" autoplay animation-name="Cheer_with_Both_Hands" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor" ar-scale="auto">
+        <div slot="progress-bar" class="native-progress" aria-hidden="true"></div>
+        <button slot="ar-button" hidden aria-hidden="true" tabindex="-1"></button>
+      </model-viewer>
+      <div class="stage-status" id="stageStatus" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span id="stageText">Player wird geladen...</span><button id="retry" class="small-button" type="button" hidden>Erneut laden</button></div>
+      <div class="stage-hint" id="stageHint">Ziehen zum Drehen · Pinch zum Zoomen</div>
+    </section>
+    <section class="controls" aria-label="Charakterauswahl">
+      <div class="selector">
+        <button id="prev" class="arrow" type="button" aria-label="Vorheriger Player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="player-info" aria-live="polite"><div class="player-count" id="counter">PLAYER 01 / 03</div><h2 id="playerName">MARIO</h2><p id="playerType">CONSOLE CLASSIC</p></div>
+        <button id="next" class="arrow" type="button" aria-label="Nächster Player"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="dots" id="dots" aria-label="Player direkt auswählen">
+        <button class="dot active" data-index="0" aria-label="Mario" aria-pressed="true"></button><button class="dot" data-index="1" aria-label="Doodle Jump" aria-pressed="false"></button><button class="dot" data-index="2" aria-label="UNO" aria-pressed="false"></button>
+      </div>
+      <div class="actions">
+        <button id="animationButton" class="secondary-button" type="button" aria-label="Animation wechseln" title="Animation wechseln" disabled><span aria-hidden="true">&#8635;</span> <span id="animationLabel">Jubeln</span></button>
+        <button id="arButton" class="primary-button" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6M12 7l5 3v5l-5 3-5-3v-5l5-3zm0 6 5-3m-5 3-5-3m5 3v5"/></svg> PLACE IN YOUR ROOM</button>
+      </div>
+      <p class="notice" id="notice" role="status" aria-live="polite">Echte AR: Player im Raum platzieren. Zum Wechseln zur Auswahl zurückkehren.</p>
+      <div class="bottomline"><span>30 YEARS. NEW LEVEL.</span><button id="home" class="text-button" type="button">STARTMENÜ</button></div>
+    </section>
+  </main>
+  <section id="welcome" class="welcome" aria-label="Startmenü">
+    <div class="welcome-card">
+      <div class="topline"><span class="brand"><i></i> PLAYER SELECT</span><span class="mini">EST. LVL 30</span></div>
+      <div class="hero-art" aria-hidden="true"><div class="pixel-star"></div><div class="level-number">30</div><div class="pixel-coin"></div></div>
+      <p class="eyebrow">ACHIEVEMENT UNLOCKED</p>
+      <h1>LEVEL 30<br><span>UNLOCKED</span></h1>
+      <p class="welcome-copy">Three players. One birthday.<br>Choose your player and bring me into your world.</p>
+      <button id="start" class="primary-button start-button" type="button">START GAME <span aria-hidden="true">&#9654;</span></button>
+      <button id="skipCamera" class="text-button" type="button">Ohne Kamera starten</button>
+      <p class="privacy">Kamera nur mit deiner Erlaubnis. Das Kamerabild bleibt auf deinem Gerät.</p>
+      <p id="welcomeError" class="welcome-error" role="status" hidden></p>
+      <div class="color-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+  <noscript>Bitte aktiviere JavaScript, um die Einladung zu öffnen.</noscript>
+</body>
+</html>
